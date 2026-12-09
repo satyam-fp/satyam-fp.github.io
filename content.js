@@ -11,7 +11,8 @@ window.CONTENT = {
   stats: [
     { k: "agent", v: "61,490 turns · 14,213 sessions · 5,380+ users · 40B+ tokens · median $0.22 and 88 s per turn" },
     { k: "evals", v: "routing to a wrong destination 22.4% → 4.2% on blind-judged production turns; 97.5% of 687 live turns first time" },
-    { k: "agents", v: "274 agents built Tachyon Sprint and two test games in 10 days · 4 cars in 8.5 h from 4 parallel agents" }
+    { k: "agents", v: "274 agents built Tachyon Sprint and two test games in 10 days · 4 cars in 8.5 h from 4 parallel agents" },
+    { k: "on x", v: "~250K views on 31 posts about my agent and RL work · GT car article: 16K views, 132 bookmarks" }
   ],
 
   // Rolling highlight log of what shipped, newest first.
@@ -100,6 +101,7 @@ window.CONTENT = {
       details: "An orchestrator agent directs a builder model that writes a procedural Blender script; Blender renders it headless; each round is scored by silhouette overlap against concept views and by a fresh judge agent that has not seen the code. Final 4K stills and turntables render on a pool of up to 20 Daytona spot GPUs. The same loop built a race scene with a drivable 7 km track, helicopters and a playable character, and a retopology pipeline turns each high-poly car into game-ready levels of detail.",
       stack: ["Claude", "GPT (builder)", "Blender Python", "Daytona GPUs", "glTF"],
       highlights: [
+        "The write-up on X, \"How Claude built a 3D GT race car in 3,809 lines of Python\": 16K views, 132 bookmarks (x.com/_satyam_ai/status/2126275676164829673).",
         "Open source: gt-car-from-scratch (3,809-line script, rebuilds the shipped car byte for byte) and race-car-from-code (1.4M-triangle car from one script).",
         "Four cars built overnight by four parallel agents, each with 18 4K stills, a turntable, .blend and .glb.",
         "retopo-pipeline: 9 cars to 200k / 100k / 30k-triangle LODs, every gate passed, $46 of spot GPU time.",
