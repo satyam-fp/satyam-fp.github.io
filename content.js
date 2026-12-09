@@ -12,6 +12,7 @@ window.CONTENT = {
     { k: "agent", v: "61,490 turns · 14,213 sessions · 5,380+ users · median $0.22 and 88 s per turn" },
     { k: "evals", v: "routing to a wrong destination 22.4% → 4.2% on blind-judged production turns; 97.5% of 687 live turns first time" },
     { k: "agents", v: "274 agents built Tachyon Sprint and two test games in 10 days · 4 cars in 8.5 h from 4 parallel agents" },
+    { k: "rl", v: "a 354-muscle body that learned to walk from nothing with RL, no motion capture (Learn to Move)" },
     { k: "on x", v: "~250K views on 31 posts about my agent and RL work · GT car article: 16K views, 132 bookmarks" }
   ],
 
@@ -140,14 +141,16 @@ window.CONTENT = {
     {
       slug: "learn-to-move",
       title: "Learn to Move",
-      status: "exploring",
-      period: "Dec 2026 - present",
-      summary: "A body with 354 muscles learning to move with no motion capture, trained on GPU with reinforcement learning.",
-      details: "Personal research. Muscle-driven simulation on GPU with PPO, kept in a numbered logbook. It rolls at 0.53 m/s so far; walking is the goal.",
-      stack: ["NVIDIA Warp", "PPO", "Python"],
+      status: "active",
+      period: "Nov 2026 - present",
+      summary: "A body with 354 muscles that learned to walk from nothing, with no motion capture: it found its own body by twitching, rolled and sat up with no reward, and now walks on its own.",
+      details: "Independent RL research. A full-body musculoskeletal model (MyoSuite on MuJoCo) starts with no knowledge of itself. It discovered its structure from twitches, built a spinal reflex layer, and through babbling and goal babbling found 3,012 motor programs; rolling and sitting up appeared with no reward. On top of its own reflexes, a PPO network learned to stand, run and then walk, four days after the first entry. Every step is kept in a numbered logbook (48 entries), including what failed and why. Training moved from a laptop to GPU with MuJoCo Warp, where a two-hour fine-tune takes 8 to 12 minutes.",
+      stack: ["MuJoCo", "MyoSuite", "MuJoCo Warp", "PyTorch", "PPO"],
       highlights: [
-        "354 muscles, no motion capture.",
-        "Best so far: rolling at 0.53 m/s."
+        "From the first twitch (29 Nov) to the first walk (2 Dec) in four days, with no motion capture and nobody showing it how.",
+        "Now walks on its own at about 2 steps a second; earlier walkers steered (60 degrees in 2.9 s, 0 of 12 falls), crossed 2 cm bumps and took 100 N shoves.",
+        "Open problems written down, not hidden: push-off, knees that stay bent, a limp.",
+        "Posted daily on X: 27K views across 7 posts."
       ]
     },
     {
