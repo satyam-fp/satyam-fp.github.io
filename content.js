@@ -67,7 +67,7 @@ window.CONTENT = {
         "Menu shown in 0.15–0.19 s (was 19.9 s); first visit 2.6–5 s (was 11–18 s).",
         "Static parts 2,762 → 77; draw calls 3,339 → 2,998.",
         "Windows start dominated by shader compilation (187 of 211 s): shader programs cut from 223 to 166.",
-        "Built by 274 agents in ten days: builders, critics and judges that did not write what they scored."
+        "Built with two test games by 274 agents in ten days: builders, critics and judges that did not write what they scored."
       ]
     },
     {
