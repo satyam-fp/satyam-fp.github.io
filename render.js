@@ -12,7 +12,7 @@ const banner = String.raw`
 │        ██ ██   ██    ██       ██    ██   ██ ██  ██  ██      │
 │   ███████ ██   ██    ██       ██    ██   ██ ██      ██      │
 │                                                             │
-│   chief ai officer · mixar  ·  san francisco, usa           │
+│   head of ai · mixar  ·  bengaluru, india                   │
 │                                                             │
 └─────────────────────────────────────────────────────────────┘`;
 
