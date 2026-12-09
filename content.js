@@ -5,7 +5,7 @@ window.CONTENT = {
   role: "Chief AI Officer · Mixar",
   location: "San Francisco, USA",
 
-  bio: "Chief AI Officer at Mixar, building an AI-native 3D editor on Blender and the agents that work inside it. I designed the production Blender agent (10,000+ user interactions) and, since August, shipped its World Compiler, parallel scene tabs, Godot and Unreal bridges and crash-safe sessions. Since November I lead Tachyon, an agent-first game-development harness in Rust on Bevy: agents built Tachyon Sprint, a browser racing game with online rooms, and Patangbazi, a kite-fighting game, both live on play.mixar.app. I also run agent pipelines that write 3D cars as Blender Python, judged round by round and rendered on GPU fleets. B.Tech in Electrical Engineering (minor in CS) from IIT Gandhinagar; previously built backend systems at Leo1.",
+  bio: "Chief AI Officer at Mixar, building an AI-native 3D editor on Blender and the agents that work inside it. I designed the production Blender agent (10,000+ user interactions) and, since August, shipped its World Compiler, parallel scene tabs, Godot and Unreal bridges and crash-safe sessions. Since November I lead Tachyon, which I conceived as an agent-first game-development harness in Rust on Bevy: agents built Tachyon Sprint, a browser racing game, and Patangbazi, a kite-fighting game, both live on play.mixar.app. I also run agent pipelines that write 3D cars as Blender Python, judged round by round and rendered on GPU fleets. B.Tech in Electrical Engineering (minor in CS) from IIT Gandhinagar; previously built backend systems at Leo1.",
 
   // Quick numbers strip on the homepage. Keep honest and verifiable.
   stats: [
@@ -16,12 +16,11 @@ window.CONTENT = {
 
   // Rolling highlight log of what shipped, newest first.
   shiplog: [
-    { date: "2026-12", line: "Patangbazi live: rooftop kite fighting on phones, sky and wind from your local weather, friend rooms with chat and voice." },
+    { date: "2026-12", line: "Patangbazi live: rooftop kite fighting on phones, with sky and wind from your local weather." },
     { date: "2026-12", line: "retopo-pipeline: 9 high-poly cars → 200k/100k/30k game LODs, every gate passed, $46 of spot GPU time." },
     { date: "2026-11", line: "play.mixar.app/cars: 9 cars built entirely as Blender Python by agents, viewable and downloadable." },
     { date: "2026-11", line: "Open-sourced gt-car-from-scratch: a 3,809-line Blender script, every commit, prompt and judge verdict." },
     { date: "2026-11", line: "Tachyon Sprint: menu in 0.2 s (was 19.9 s), first visit 2.6–5 s (was 11–18 s)." },
-    { date: "2026-11", line: "Tachyon Sprint online: private rooms, chat, deterministic sync byte-identical natively and in WASM." },
     { date: "2026-11", line: "Tachyon moves onto Bevy: from building an engine to building the agent's loop from a change to a player." },
     { date: "2026-11", line: "Crash reporting + crash-safe sessions: symbolicated desktop crashes, session restore, agent 'Continue'." },
     { date: "2026-10", line: "Mixar Link for Godot and Unreal: the agent builds, playtests and exports games inside the engines." },
@@ -47,14 +46,12 @@ window.CONTENT = {
       title: "Tachyon — agent-first game development",
       status: "active",
       period: "Nov 2026 - present",
-      summary: "The harness that takes a game from an idea to a player on any machine, built by agents. Rust on Bevy; games compile to WebAssembly and draw with WebGPU.",
-      details: "Tachyon began as a deterministic, headless Rust engine: game logic as hot-swappable WebAssembly modules, snapshot and fork of the whole world, and a JSON session an agent drives. One agent built a game unaided from a single sentence in 305 seconds. In late November it moved onto Bevy: the work is no longer a renderer but the agent's loop from a change to a player — designs written as numbered, checkable lines, judges that did not write the game scoring it, page tests in a headless browser, release tools, and shared crates that each racing game passes its own choices into.",
+      summary: "An agent-first game engine I conceived and lead: the harness that takes a game from an idea to a player on any machine, built by agents. Rust on Bevy; games compile to WebAssembly and draw with WebGPU.",
+      details: "I conceived Tachyon as a game engine built for agents rather than people, and lead it. It began as a deterministic, headless Rust engine: game logic as hot-swappable WebAssembly modules, snapshot and fork of the whole world, and a JSON session an agent drives. One agent built a game unaided from a single sentence in 305 seconds. In late November it moved onto Bevy: the work is no longer a renderer but the agent's loop from a change to a player — designs written as numbered, checkable lines, judges that did not write the game scoring it, page tests in a headless browser, and release tools.",
       stack: ["Rust", "Bevy", "WebAssembly", "WebGPU", "Rapier", "wasmtime"],
       highlights: [
         "Hot-reload from edit to result in about 120 ms.",
         "An agent built a game from one sentence in 305 s and 28 tool calls.",
-        "Multiplayer in three crates (net, rooms, sync): 5,615 lines, 110 tests, byte-identical results natively and in WebAssembly across 73 test vectors.",
-        "Shared crates for tracks, races, cars and the web page; a racing template that Mixar Studio copies to start new games.",
         "26 decision records and a running devlog kept alongside the code."
       ]
     },
@@ -63,14 +60,14 @@ window.CONTENT = {
       title: "Tachyon Sprint",
       status: "active",
       period: "Nov 2026 - present",
-      summary: "A realistic racing game in the browser: eight-car sprints, ghost time trials, and online private rooms. Built by agents on Tachyon. Live on play.mixar.app.",
-      details: "Bevy and Rapier compiled to WebAssembly and drawn with WebGPU, with no install. Private rooms with codes, chat and lag-tested deterministic sync. The car was written as a 3,809-line Blender Python script by agents, round by round against fresh judges. Load and frame cost were measured per platform with telemetry and cut down until the menu appears almost at once.",
+      summary: "A realistic racing game in the browser: eight-car sprints and ghost time trials. Built by agents on Tachyon and public within a week of the first commit. Live on play.mixar.app.",
+      details: "Bevy and Rapier compiled to WebAssembly and drawn with WebGPU, with no install. The car was written as a 3,809-line Blender Python script by agents, round by round against fresh judges. Load and frame cost were measured per platform with telemetry and cut down until the menu appears almost at once.",
       stack: ["Rust", "Bevy", "Rapier", "WebAssembly", "WebGPU", "PostHog"],
       highlights: [
         "Menu shown in 0.15–0.19 s (was 19.9 s); first visit 2.6–5 s (was 11–18 s).",
         "Static parts 2,762 → 77; draw calls 3,339 → 2,998.",
         "Windows start dominated by shader compilation (187 of 211 s): shader programs cut from 223 to 166.",
-        "Online and room-menu test suites pass end to end in a headless browser."
+        "Built by 274 agents in ten days: builders, critics and judges that did not write what they scored."
       ]
     },
     {
@@ -79,12 +76,12 @@ window.CONTENT = {
       status: "active",
       period: "Dec 2026 - present",
       summary: "Rooftop kite fighting on your phone, with the sky and wind taken from your live local weather. Live at play.mixar.app/patangbazi.",
-      details: "A mobile web game: tilt to steer, haptics on every cut, sound made with ElevenLabs, a team board, and friend rooms on Tachyon's rooms crate with chat and voice.",
-      stack: ["three.js", "Tachyon rooms", "WebRTC", "ElevenLabs"],
+      details: "A mobile web game: tilt to steer, haptics on every cut, sound made with ElevenLabs, a team board, and friend rooms.",
+      stack: ["three.js", "ElevenLabs", "Open-Meteo weather"],
       highlights: [
         "Live weather drives the sky and the wind.",
         "Tilt steering and haptics on phones.",
-        "Friend rooms with chat and opt-in voice."
+        "Friend rooms and a team board."
       ]
     },
     {
