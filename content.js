@@ -54,7 +54,7 @@ window.CONTENT = {
         "Routing v2 (LLM fact extraction + deterministic resolver), scored against blind-judged gold rather than the router it replaced: on 330 production turns, wrong destination 22.4% → 4.2% and exact routing 71.5% → 93.0% before cut-over; 97.5% of 687 live turns reached a capable lane first time.",
         "Chose the gold-label judge by agreement with 73 hand labels (Gemini 92%, majority vote 82%).",
         "Agent Insights findings fixed real faults: shadow evaluation silently skipped all non-BYOK traffic (coverage 27/360 → 260/309), and trivial edits spent 65% of their cost re-planning, so they got an express lane.",
-        "Median $0.22 and 88 s per turn; 21,000+ further sessions from outside assistants over MCP.",
+        "Median $0.22 and 88 s per turn.",
         "In-lane self-verification with tri-state verdicts and bounded fix loops — the agent critiques its own renders.",
         "Interrupt/resume user gates (build-vs-generate, engine choice) asked once per session and remembered.",
         "Token-metered billing: per-message deposit + incremental settlement from actual token usage; BYOK users never charged.",
@@ -153,7 +153,7 @@ window.CONTENT = {
       title: "Automated ship loop",
       status: "shipped",
       period: "Aug - Nov 2026",
-      summary: "Semantic E2E harness for the real Mixar desktop app and agentic backend — native UI, multi-window workflows, GPU jobs, and state + visual verification. Designed to unlock up to 10× faster shipping.",
+      summary: "Semantic E2E harness for the real Mixar desktop app and agentic backend — native UI, multi-window workflows, GPU jobs, and state + visual verification.",
       details: "I'm turning one of the hardest product surfaces to test — a custom Blender desktop application connected to a large agentic backend — into a replayable development harness. It drives the built app with real clicks, typing, drags, and file drops; follows work through agent and GPU execution; asserts machine-readable state; and leaves targeted screenshots for visual verification. The app now exports its own semantic hit-targets: widget-introspection RNA surfaces every native widget, and custom-drawn surfaces (chat, moodboard, Director) publish named targets, so tests bind to meaning instead of pixels. Every scenario starts clean, and every regression can become a permanent test.",
       stack: ["Python", "Blender", "C++", "WebSockets", "GUI automation", "Visual QA"],
       highlights: [
