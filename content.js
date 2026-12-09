@@ -5,17 +5,28 @@ window.CONTENT = {
   role: "Chief AI Officer · Mixar",
   location: "San Francisco, USA",
 
-  bio: "Chief AI Officer at Mixar, leading the team building an AI-native 3D editor inside Blender. Over the last three months I designed and shipped the production Blender agent — a LangGraph system that classifies, plans, builds, and verifies its own 3D work in a live editor session — now past 10,000 user interactions. I work across ML, native desktop systems (C++ Blender internals), agentic backends, GPU infrastructure, and the automation that makes them ship: a replayable QA harness designed to unlock up to 10× faster shipping. B.Tech in Electrical Engineering (minor in CS) from IIT Gandhinagar; previously built backend systems at Leo1.",
+  bio: "Chief AI Officer at Mixar, building an AI-native 3D editor on Blender and the agents that work inside it. I designed the production Blender agent (10,000+ user interactions) and, since August, shipped its World Compiler, parallel scene tabs, Godot and Unreal bridges and crash-safe sessions. Since November I lead Tachyon, an agent-first game-development harness in Rust on Bevy: agents built Tachyon Sprint, a browser racing game with online rooms, and Patangbazi, a kite-fighting game, both live on play.mixar.app. I also run agent pipelines that write 3D cars as Blender Python, judged round by round and rendered on GPU fleets. B.Tech in Electrical Engineering (minor in CS) from IIT Gandhinagar; previously built backend systems at Leo1.",
 
   // Quick numbers strip on the homepage. Keep honest and verifiable.
   stats: [
     { k: "agent", v: "10,000+ user interactions with the production Blender agent" },
-    { k: "90 days", v: "~600 commits · 56 merged PRs · 3 repos (backend / C++ app fork / dashboard)" },
-    { k: "surface", v: "Python agentic backend · C++ Blender fork · React analytics dashboard" }
+    { k: "aug-dec 26", v: "140 merged PRs across the Mixar backend, C++ app fork, QA harness and dashboard" },
+    { k: "games", v: "Tachyon Sprint + Patangbazi live on play.mixar.app · 9 code-built cars at play.mixar.app/cars" }
   ],
 
   // Rolling highlight log of what shipped, newest first.
   shiplog: [
+    { date: "2026-12", line: "Patangbazi live: rooftop kite fighting on phones, sky and wind from your local weather, friend rooms with chat and voice." },
+    { date: "2026-12", line: "retopo-pipeline: 9 high-poly cars → 200k/100k/30k game LODs, every gate passed, $46 of spot GPU time." },
+    { date: "2026-11", line: "play.mixar.app/cars: 9 cars built entirely as Blender Python by agents, viewable and downloadable." },
+    { date: "2026-11", line: "Open-sourced gt-car-from-scratch: a 3,809-line Blender script, every commit, prompt and judge verdict." },
+    { date: "2026-11", line: "Tachyon Sprint: menu in 0.2 s (was 19.9 s), first visit 2.6–5 s (was 11–18 s)." },
+    { date: "2026-11", line: "Tachyon Sprint online: private rooms, chat, deterministic sync byte-identical natively and in WASM." },
+    { date: "2026-11", line: "Tachyon moves onto Bevy: from building an engine to building the agent's loop from a change to a player." },
+    { date: "2026-11", line: "Crash reporting + crash-safe sessions: symbolicated desktop crashes, session restore, agent 'Continue'." },
+    { date: "2026-10", line: "Mixar Link for Godot and Unreal: the agent builds, playtests and exports games inside the engines." },
+    { date: "2026-10", line: "Parallel scene tabs with per-tab undo: several agents at once, 10-tab stress test with zero cross-tab leaks." },
+    { date: "2026-09", line: "World Compiler: prompt or photo → verified 3D scene with typed build routes and a placement judge." },
     { date: "2026-08", line: "Director: native camera direction driving Seedance 2.5 scene-to-video — clay renders steer the generated camera." },
     { date: "2026-08", line: "Gaussian-splat worlds: World Labs generation on the platform + native 3DGS rendering in the app (.spz / .ply)." },
     { date: "2026-07", line: "Classifier v2 live in prod: LLM extracts typed facts, a deterministic resolver owns routing. Shadow-validated first." },
@@ -31,6 +42,94 @@ window.CONTENT = {
   //   archived  → no longer maintained, only on /projects/
   // Each project links from homepage to /projects/#<slug>.
   projects: [
+    {
+      slug: "tachyon",
+      title: "Tachyon — agent-first game development",
+      status: "active",
+      period: "Nov 2026 - present",
+      summary: "The harness that takes a game from an idea to a player on any machine, built by agents. Rust on Bevy; games compile to WebAssembly and draw with WebGPU.",
+      details: "Tachyon began as a deterministic, headless Rust engine: game logic as hot-swappable WebAssembly modules, snapshot and fork of the whole world, and a JSON session an agent drives. One agent built a game unaided from a single sentence in 305 seconds. In late November it moved onto Bevy: the work is no longer a renderer but the agent's loop from a change to a player — designs written as numbered, checkable lines, judges that did not write the game scoring it, page tests in a headless browser, release tools, and shared crates that each racing game passes its own choices into.",
+      stack: ["Rust", "Bevy", "WebAssembly", "WebGPU", "Rapier", "wasmtime"],
+      highlights: [
+        "Hot-reload from edit to result in about 120 ms.",
+        "An agent built a game from one sentence in 305 s and 28 tool calls.",
+        "Multiplayer in three crates (net, rooms, sync): 5,615 lines, 110 tests, byte-identical results natively and in WebAssembly across 73 test vectors.",
+        "Shared crates for tracks, races, cars and the web page; a racing template that Mixar Studio copies to start new games.",
+        "26 decision records and a running devlog kept alongside the code."
+      ]
+    },
+    {
+      slug: "tachyon-sprint",
+      title: "Tachyon Sprint",
+      status: "active",
+      period: "Nov 2026 - present",
+      summary: "A realistic racing game in the browser: eight-car sprints, ghost time trials, and online private rooms. Built by agents on Tachyon. Live on play.mixar.app.",
+      details: "Bevy and Rapier compiled to WebAssembly and drawn with WebGPU, with no install. Private rooms with codes, chat and lag-tested deterministic sync. The car was written as a 3,809-line Blender Python script by agents, round by round against fresh judges. Load and frame cost were measured per platform with telemetry and cut down until the menu appears almost at once.",
+      stack: ["Rust", "Bevy", "Rapier", "WebAssembly", "WebGPU", "PostHog"],
+      highlights: [
+        "Menu shown in 0.15–0.19 s (was 19.9 s); first visit 2.6–5 s (was 11–18 s).",
+        "Static parts 2,762 → 77; draw calls 3,339 → 2,998.",
+        "Windows start dominated by shader compilation (187 of 211 s): shader programs cut from 223 to 166.",
+        "Online and room-menu test suites pass end to end in a headless browser."
+      ]
+    },
+    {
+      slug: "patangbazi",
+      title: "Patangbazi",
+      status: "active",
+      period: "Dec 2026 - present",
+      summary: "Rooftop kite fighting on your phone, with the sky and wind taken from your live local weather. Live at play.mixar.app/patangbazi.",
+      details: "A mobile web game: tilt to steer, haptics on every cut, sound made with ElevenLabs, a team board, and friend rooms on Tachyon's rooms crate with chat and voice.",
+      stack: ["three.js", "Tachyon rooms", "WebRTC", "ElevenLabs"],
+      highlights: [
+        "Live weather drives the sky and the wind.",
+        "Tilt steering and haptics on phones.",
+        "Friend rooms with chat and opt-in voice."
+      ]
+    },
+    {
+      slug: "cars-from-code",
+      title: "Cars built by code",
+      status: "active",
+      period: "Nov 2026 - present",
+      summary: "Agent pipelines that write a whole 3D car as one Blender Python script, judged round by round and rendered on GPU spot fleets. 9 cars live at play.mixar.app/cars.",
+      details: "An orchestrator agent directs a builder model that writes a procedural Blender script; Blender renders it headless; each round is scored by silhouette overlap against concept views and by a fresh judge agent that has not seen the code. Final 4K stills and turntables render on a pool of up to 20 Daytona spot GPUs. The same loop built a race scene with a drivable 7 km track, helicopters and a playable character, and a retopology pipeline turns each high-poly car into game-ready levels of detail.",
+      stack: ["Claude", "GPT (builder)", "Blender Python", "Daytona GPUs", "glTF"],
+      highlights: [
+        "Open source: gt-car-from-scratch (3,809-line script, rebuilds the shipped car byte for byte) and race-car-from-code (1.4M-triangle car from one script).",
+        "Four cars built overnight by four parallel agents, each with 18 4K stills, a turntable, .blend and .glb.",
+        "retopo-pipeline: 9 cars to 200k / 100k / 30k-triangle LODs, every gate passed, $46 of spot GPU time.",
+        "Cars Studio on Mixar's web platform: concepts to a judged build in about 2 hours."
+      ]
+    },
+    {
+      slug: "mixar-agent-platform",
+      title: "Mixar agent platform, Aug–Nov 2026",
+      status: "shipped",
+      period: "Aug - Nov 2026",
+      summary: "What shipped around the Blender agent after August: the World Compiler, parallel scene tabs with per-tab undo, Godot and Unreal bridges, crash-safe sessions, and MCP access for outside assistants. 140 merged PRs.",
+      details: "The World Compiler turns a prompt or a photo into a verified 3D scene: a transactional world kernel, typed build routes per object (primitive, image-to-3D, terrain, scatter), placement by an LLM bpy agent and a post-placement judge, with honest partial delivery. Parallel scene tabs let several agents work at once, each with its own script lane, scoped data and undo history, hunted for crashes under AddressSanitizer. Mixar Link for Godot and Unreal lets the agent build, playtest and export games inside the engines. Desktop crashes are ingested, symbolicated and alerted on, and a session restores after a crash with the agent able to continue.",
+      stack: ["Python", "C++ (Blender fork)", "LangGraph", "MCP", "Godot", "Unreal Engine"],
+      highlights: [
+        "Ten-tab stress test: all tabs settled with zero foreign objects and zero shared materials.",
+        "Turn checkpoints and rewind, a triage fast path for small turns, an agent activity stream, BYOK provider settings.",
+        "Crash symbolication including Windows PDBs, with Slack alerts and dashboard pages.",
+        "52 backend, 77 app, 10 QA-harness and 1 dashboard PRs merged."
+      ]
+    },
+    {
+      slug: "learn-to-move",
+      title: "Learn to Move",
+      status: "exploring",
+      period: "Dec 2026 - present",
+      summary: "A body with 354 muscles learning to move with no motion capture, trained on GPU with reinforcement learning.",
+      details: "Personal research. Muscle-driven simulation on GPU with PPO, kept in a numbered logbook. It rolls at 0.53 m/s so far; walking is the goal.",
+      stack: ["NVIDIA Warp", "PPO", "Python"],
+      highlights: [
+        "354 muscles, no motion capture.",
+        "Best so far: rolling at 0.53 m/s."
+      ]
+    },
     {
       slug: "mixie-agent",
       title: "Mixie — the production Blender agent",
@@ -52,8 +151,8 @@ window.CONTENT = {
     {
       slug: "automated-ship-loop",
       title: "Automated ship loop",
-      status: "active",
-      period: "Aug 2026 - present",
+      status: "shipped",
+      period: "Aug - Nov 2026",
       summary: "Semantic E2E harness for the real Mixar desktop app and agentic backend — native UI, multi-window workflows, GPU jobs, and state + visual verification. Designed to unlock up to 10× faster shipping.",
       details: "I'm turning one of the hardest product surfaces to test — a custom Blender desktop application connected to a large agentic backend — into a replayable development harness. It drives the built app with real clicks, typing, drags, and file drops; follows work through agent and GPU execution; asserts machine-readable state; and leaves targeted screenshots for visual verification. The app now exports its own semantic hit-targets: widget-introspection RNA surfaces every native widget, and custom-drawn surfaces (chat, moodboard, Director) publish named targets, so tests bind to meaning instead of pixels. Every scenario starts clean, and every regression can become a permanent test.",
       stack: ["Python", "Blender", "C++", "WebSockets", "GUI automation", "Visual QA"],
@@ -69,8 +168,8 @@ window.CONTENT = {
     {
       slug: "agent-insights",
       title: "Agent Insights",
-      status: "active",
-      period: "Jul 2026 - present",
+      status: "shipped",
+      period: "Jul - Oct 2026",
       summary: "Analytics product over every agent session: turn-aware trace decoding, reconstructed chats, LLM-judged session profiles, retention analytics, and a team review workflow.",
       details: "Built in ~3 weeks on the admin dashboard. A trace-analytics core decodes raw LangGraph observability traces turn by turn into SQLite; the UI reconstructs full conversations (including interrupts and cancelled turns), narrates per-turn work stories, and lets the team triage sessions with notes, assignments, and Mattermost notifications. LLM judges score sentiment and session objectives — scale-aware of user star ratings — and re-judge automatically after model upgrades. Non-English sessions translate inline. A Pulse tab tracks retention and user sentiment; a classifier-annotation tab builds ground truth that feeds the agent's v2 classifier.",
       stack: ["Langfuse", "SQLite", "React", "FastAPI", "LLM judges (Sonnet 5 / Haiku 4.5)"],
@@ -85,8 +184,8 @@ window.CONTENT = {
     {
       slug: "director",
       title: "Director — scene-to-video",
-      status: "active",
-      period: "Aug 2026 - present",
+      status: "shipped",
+      period: "May - Aug 2026",
       summary: "Native camera-directing workspace in the Mixar fork: draggable timeline, camera gates, handheld texture, trajectory overlay — rendering guide videos that steer Seedance 2.5 generation.",
       details: "Grew out of the May 2026 filmmaking workspace, where I built custom Blender editor spaces in C++ (DNA/RNA/BKE, custom GPU-drawn regions: Studio, Sequences Grid, Create Shot wizard, cinematic viewport). Director is the camera layer: a Flow-style draggable, zoomable timeline with split/delete strips, camera gate controls, handheld camera texture via F-curve noise modifiers, a viewport trajectory overlay, and an Explore free-fly mode that drops cameras at the current view. The scene renders clay/EEVEE guide videos, and the backend binds them to a camera role for Seedance 2.5 — so generated video follows the 3D scene's camera exactly while the prompt owns material and light.",
       stack: ["C++", "Blender internals (DNA/RNA/BKE)", "GPU immediate-mode draw", "Seedance 2.5", "fal.ai"],
@@ -101,8 +200,8 @@ window.CONTENT = {
     {
       slug: "splat-worlds",
       title: "Gaussian-splat worlds",
-      status: "active",
-      period: "Aug 2026 - present",
+      status: "shipped",
+      period: "Aug 2026",
       summary: "Text prompt → explorable 3D world inside Blender: World Labs (Marble) generation wired through the platform, plus native 3DGS rendering (.spz / .ply import, render-ready cameras).",
       details: "Two halves: the backend runs World Labs (Marble) world generation as a first-class job-queue service, and the app renders the results natively — local Gaussian-splat import for .spz and 3DGS .ply, a vendored KIRI 3DGS render pipeline, upright orientation handling, and camera-driven F12/animation renders so splat scenes behave like any other Blender scene.",
       stack: ["World Labs (Marble)", "3D Gaussian splatting", "KIRI 3DGS", "C++ / Python", "Job queue"],
@@ -115,8 +214,8 @@ window.CONTENT = {
     {
       slug: "video-pipeline",
       title: "3D-to-video pipeline",
-      status: "active",
-      period: "May 2026 - present",
+      status: "shipped",
+      period: "May 2026",
       summary: "Stacks IC-LoRA adapters on LTX-2 (22B distilled video diffusion) and renders Blender-driven depth + cryptomatte + first-frame style anchor. ~80s per 5s clip on a single RTX 6000.",
       details: "Geometry and camera come from a 3D scene; material and light come from the prompt. Blender produces the conditioning passes (depth, cryptomatte, first-frame anchor); the runner stacks IC-LoRA adapters on top of LTX-2 and generates per shot.",
       stack: ["LTX-2 (22B)", "IC-LoRA", "Blender", "Cryptomatte", "RTX 6000"],
@@ -131,8 +230,8 @@ window.CONTENT = {
     {
       slug: "gpu-orchestration",
       title: "GPU orchestration layer",
-      status: "active",
-      period: "Apr 2026 - present",
+      status: "shipped",
+      period: "Apr 2026",
       summary: "Self-scaling GPU fleet — VMs auto-register, advertise services, and start receiving routed workloads with zero deploys. Kubernetes-lite for GPU inference.",
       details: "Routes 6 GPU services across 6–22 GB VRAM budgets with 4 priority levels. VRAM-aware dispatching on a 2s loop with 3-attempt exponential backoff (5s–120s), dead-letter queue for credit refunds, and timeout handling for stuck jobs. Real-time fleet dashboard with per-worker health, job lifecycle metrics, and live queue stats.",
       stack: ["Redis", "GPU VMs", "Service discovery", "Real-time dashboard"],
@@ -146,8 +245,8 @@ window.CONTENT = {
     {
       slug: "seam-prediction",
       title: "Seam prediction (SeamNet)",
-      status: "active",
-      period: "Mar 2026 - present",
+      status: "shipped",
+      period: "Mar 2026",
       summary: "GNN-based edge classifier for automated UV unwrapping. 96.4% train F1 on 72 meshes; scaled to 38k objects with 0.600 val / 0.618 test F1 across 776 unseen meshes.",
       details: "ML model for automated UV unwrapping. SeamNet uses PyTorch Geometric's TransformerConv with learned edge projections for mesh-based seam classification. Earlier iteration (SeamGPT) framed cutting as autoregressive sequence generation; SeamNet's GNN approach now leads.",
       stack: ["PyTorch Geometric", "TransformerConv", "GNN", "Mixed precision"],
@@ -161,8 +260,8 @@ window.CONTENT = {
     {
       slug: "scene-reconstruction",
       title: "Scene reconstruction pipeline",
-      status: "active",
-      period: "Feb 2026 - present",
+      status: "shipped",
+      period: "Feb 2026",
       summary: "Single image → full 3D scene in Blender. VGGT for geometry, SAM 3 for segmentation, SAM3D for per-object reconstruction, MoGe for monocular geometry, Claude VLM for semantic labeling.",
       details: "End-to-end pipeline that turns a single photograph into an editable Blender scene. Combines VGGT, SAM 3, SAM3D, and MoGe into a unified inference stack. Per-object mesh recovery, pose estimation, and semantic labeling via Claude VLM. Foundational layer for downstream AI tooling in the editor.",
       stack: ["VGGT", "SAM 3", "SAM3D", "MoGe", "Claude VLM", "Blender", "PyTorch3D"],
@@ -177,8 +276,8 @@ window.CONTENT = {
     {
       slug: "scenic-bpy",
       title: "scenic-bpy",
-      status: "exploring",
-      period: "Aug 2026 - present",
+      status: "shipped",
+      period: "Jul - Oct 2026",
       summary: "A FastAPI-style framework for building Blender scenes with bpy: typed, composable components compiled to .blend / .glb / renders.",
       details: "Personal side project. Declarative, typed scene components — the way FastAPI made web endpoints composable — compiled down to .blend files, GLB exports, or renders. Aimed at making programmatic scene construction testable and reusable instead of a pile of one-off bpy scripts.",
       stack: ["Python", "bpy", "Pydantic-style typing"],
@@ -190,7 +289,7 @@ window.CONTENT = {
     {
       slug: "scene-ast",
       title: "Scene-AST",
-      status: "exploring",
+      status: "archived",
       period: "ongoing",
       summary: "Structured scene representation for better 3D context retrieval with LLMs.",
       details: "Research direction. An AST-like representation of a 3D scene that LLMs can navigate, reason about, and edit — making 3D context retrieval more reliable than ad-hoc scene dumps.",
@@ -239,7 +338,9 @@ window.CONTENT = {
         "Lead a specialized team developing an AI-first 3D editor.",
         "Designed and shipped the production Blender agent — LangGraph supervisor, specialist lanes, in-lane self-verification — now past 10,000 user interactions.",
         "Built Agent Insights: LLM-judged analytics over every agent session, from raw traces to retention dashboards.",
-        "Native C++ work on the Blender fork: filmmaking workspace, Director camera direction, Gaussian-splat rendering.",
+        "Native C++ work on the Blender fork: filmmaking workspace, Director camera direction, Gaussian-splat rendering, parallel scene tabs with per-tab undo, crash-safe sessions.",
+        "Lead Tachyon, the agent-first game harness behind Tachyon Sprint and Patangbazi on play.mixar.app.",
+        "Built agent pipelines that write 3D cars, vehicles and game LODs as Blender Python, judged each round and rendered on GPU spot fleets.",
         "Building a semantic desktop QA harness that connects real UI actions, agent execution, GPU jobs, state assertions, and visual verification into one automated ship loop.",
         "Lead R&D on foundational models for spatial understanding: scene reconstruction, surface cutting, procedural texture generation."
       ]
