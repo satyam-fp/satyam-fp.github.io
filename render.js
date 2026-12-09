@@ -12,7 +12,7 @@ const banner = String.raw`
 │        ██ ██   ██    ██       ██    ██   ██ ██  ██  ██      │
 │   ███████ ██   ██    ██       ██    ██   ██ ██      ██      │
 │                                                             │
-│   chief ai officer · mixar  ·  san francisco, usa           │
+│   head of ai · mixar  ·  bengaluru, india                   │
 │                                                             │
 └─────────────────────────────────────────────────────────────┘`;
 
@@ -70,10 +70,10 @@ root.innerHTML = `
   ${promptLine("cat reading.log")}
   <ul class="bullet">${reading}</ul>
 
-  ${promptLine("tail blog/")}
+  ${c.posts.length ? promptLine("tail blog/") : ""}
   <div class="section">
     ${c.posts.length === 0
-      ? `<div class="row"><span class="k dim">stdout</span><span class="v dim">empty. first post drops soon. <a href="${esc(c.contact.blog)}">/blog</a> →</span></div>`
+      ? ""
       : c.posts
           .slice()
           .sort((a, b) => b.date.localeCompare(a.date))

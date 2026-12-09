@@ -2,26 +2,25 @@
 // Update here, every version reflects the change.
 window.CONTENT = {
   name: "Satyam Kumar",
-  role: "Chief AI Officer · Mixar",
-  location: "San Francisco, USA",
+  role: "Head of AI · Mixar",
+  location: "Bengaluru, India",
 
-  bio: "Chief AI Officer at Mixar, building an AI-native 3D editor on Blender and the agents that work inside it. I designed the production Blender agent (10,000+ user interactions) and, since August, shipped its World Compiler, parallel scene tabs, Godot and Unreal bridges and crash-safe sessions. Since November I lead Tachyon, an agent-first game-development harness in Rust on Bevy: agents built Tachyon Sprint, a browser racing game with online rooms, and Patangbazi, a kite-fighting game, both live on play.mixar.app. I also run agent pipelines that write 3D cars as Blender Python, judged round by round and rendered on GPU fleets. B.Tech in Electrical Engineering (minor in CS) from IIT Gandhinagar; previously built backend systems at Leo1.",
+  bio: "Founding team at Mixar, an AI-native 3D editor built on Blender: I joined before it had funding and helped build it from scratch to $140K ARR. As Head of AI I architected its agents, which 5,000+ users have run for 61,000+ turns, and built the evals that measure them: blind-judged routing on production traffic took wrong destinations from 22.4% to 4.2%. I conceived Tachyon, a game engine built for agents, where 274 agents built a browser racing game and two test games in ten days, with judges that never saw the code they scored.",
 
   // Quick numbers strip on the homepage. Keep honest and verifiable.
   stats: [
-    { k: "agent", v: "10,000+ user interactions with the production Blender agent" },
-    { k: "aug-dec 26", v: "140 merged PRs across the Mixar backend, C++ app fork, QA harness and dashboard" },
-    { k: "games", v: "Tachyon Sprint + Patangbazi live on play.mixar.app · 9 code-built cars at play.mixar.app/cars" }
+    { k: "agent", v: "61,490 turns · 14,213 sessions · 5,380+ users · 40B+ tokens · median $0.22 and 88 s per turn" },
+    { k: "evals", v: "routing to a wrong destination 22.4% → 4.2% on blind-judged production turns; 97.5% of 687 live turns first time" },
+    { k: "agents", v: "274 agents built Tachyon Sprint and two test games in 10 days · 4 cars in 8.5 h from 4 parallel agents" }
   ],
 
   // Rolling highlight log of what shipped, newest first.
   shiplog: [
-    { date: "2026-12", line: "Patangbazi live: rooftop kite fighting on phones, sky and wind from your local weather, friend rooms with chat and voice." },
+    { date: "2026-12", line: "Patangbazi live: rooftop kite fighting on phones, with sky and wind from your local weather." },
     { date: "2026-12", line: "retopo-pipeline: 9 high-poly cars → 200k/100k/30k game LODs, every gate passed, $46 of spot GPU time." },
     { date: "2026-11", line: "play.mixar.app/cars: 9 cars built entirely as Blender Python by agents, viewable and downloadable." },
     { date: "2026-11", line: "Open-sourced gt-car-from-scratch: a 3,809-line Blender script, every commit, prompt and judge verdict." },
     { date: "2026-11", line: "Tachyon Sprint: menu in 0.2 s (was 19.9 s), first visit 2.6–5 s (was 11–18 s)." },
-    { date: "2026-11", line: "Tachyon Sprint online: private rooms, chat, deterministic sync byte-identical natively and in WASM." },
     { date: "2026-11", line: "Tachyon moves onto Bevy: from building an engine to building the agent's loop from a change to a player." },
     { date: "2026-11", line: "Crash reporting + crash-safe sessions: symbolicated desktop crashes, session restore, agent 'Continue'." },
     { date: "2026-10", line: "Mixar Link for Godot and Unreal: the agent builds, playtests and exports games inside the engines." },
@@ -43,19 +42,24 @@ window.CONTENT = {
   // Each project links from homepage to /projects/#<slug>.
   projects: [
     {
-      slug: "tachyon",
-      title: "Tachyon — agent-first game development",
+      slug: "mixie-agent",
+      title: "Mixar's production agent",
       status: "active",
-      period: "Nov 2026 - present",
-      summary: "The harness that takes a game from an idea to a player on any machine, built by agents. Rust on Bevy; games compile to WebAssembly and draw with WebGPU.",
-      details: "Tachyon began as a deterministic, headless Rust engine: game logic as hot-swappable WebAssembly modules, snapshot and fork of the whole world, and a JSON session an agent drives. One agent built a game unaided from a single sentence in 305 seconds. In late November it moved onto Bevy: the work is no longer a renderer but the agent's loop from a change to a player — designs written as numbered, checkable lines, judges that did not write the game scoring it, page tests in a headless browser, release tools, and shared crates that each racing game passes its own choices into.",
-      stack: ["Rust", "Bevy", "WebAssembly", "WebGPU", "Rapier", "wasmtime"],
+      period: "May 2026 - present",
+      summary: "The agent inside Mixar, which I architected and led a team of 5 to build: it routes, builds and checks its own 3D work in a live Blender session. 61,490 turns, 14,213 sessions, 5,380+ users; routing wrong destinations cut from 22.4% to 4.2%.",
+      details: "Rebuilt from scratch in May 2026 and hardened into production. A 5-node supervisor loop (classify → subclassify → orchestrate ⇄ execute → aggregate) runs over one checkpointed state and drives a real Blender instance over JSON-RPC/WebSocket. Specialist lanes (modeling, environment, texturing, terrain, generation) get narrow tool surfaces; environment and texturing fan isolated build jobs out to worker lanes. The v2 classifier separates what the user asked for from what the product can do: an LLM extracts typed facts into frames, and a deterministic resolver — unit-testable, reviewable — owns routing, gates, and honest 'can't do that yet' answers. Verification is in-lane: deterministic geometry checks, a geometric gate, then a VLM judge, with bounded tool-scoped fix loops, so lanes catch floating, misplaced, or mis-scaled geometry before the user sees it.",
+      stack: ["LangGraph", "Claude / GPT / Gemini (BYOK)", "Postgres checkpoints", "Redis", "WebSockets", "Langfuse", "Blender"],
       highlights: [
-        "Hot-reload from edit to result in about 120 ms.",
-        "An agent built a game from one sentence in 305 s and 28 tool calls.",
-        "Multiplayer in three crates (net, rooms, sync): 5,615 lines, 110 tests, byte-identical results natively and in WebAssembly across 73 test vectors.",
-        "Shared crates for tracks, races, cars and the web page; a racing template that Mixar Studio copies to start new games.",
-        "26 decision records and a running devlog kept alongside the code."
+        "61,490 turns in 14,213 user sessions (Jul–Dec 2026, staff excluded), 40B+ tokens; 21,000+ more sessions from outside assistants over MCP.",
+        "Routing v2 (LLM fact extraction + deterministic resolver), scored against blind-judged gold rather than the router it replaced: on 330 production turns, wrong destination 22.4% → 4.2% and exact routing 71.5% → 93.0% before cut-over; 97.5% of 687 live turns reached a capable lane first time.",
+        "Chose the gold-label judge by agreement with 73 hand labels (Gemini 92%, majority vote 82%).",
+        "Agent Insights findings fixed real faults: shadow evaluation silently skipped all non-BYOK traffic (coverage 27/360 → 260/309), and trivial edits spent 65% of their cost re-planning, so they got an express lane.",
+        "Median $0.22 and 88 s per turn.",
+        "In-lane self-verification with tri-state verdicts and bounded fix loops — the agent critiques its own renders.",
+        "Interrupt/resume user gates (build-vs-generate, engine choice) asked once per session and remembered.",
+        "Token-metered billing: per-message deposit + incremental settlement from actual token usage; BYOK users never charged.",
+        "Distributed WebSocket transport — any backend instance serves any session; Redis-backed cancellation with explicit reasons.",
+        "Cross-session user memory: new chats know what past chats did."
       ]
     },
     {
@@ -63,28 +67,28 @@ window.CONTENT = {
       title: "Tachyon Sprint",
       status: "active",
       period: "Nov 2026 - present",
-      summary: "A realistic racing game in the browser: eight-car sprints, ghost time trials, and online private rooms. Built by agents on Tachyon. Live on play.mixar.app.",
-      details: "Bevy and Rapier compiled to WebAssembly and drawn with WebGPU, with no install. Private rooms with codes, chat and lag-tested deterministic sync. The car was written as a 3,809-line Blender Python script by agents, round by round against fresh judges. Load and frame cost were measured per platform with telemetry and cut down until the menu appears almost at once.",
+      summary: "A realistic racing game in the browser: eight-car sprints and ghost time trials. Built by agents on Tachyon and public within a week of the first commit. Live on play.mixar.app.",
+      details: "Bevy and Rapier compiled to WebAssembly and drawn with WebGPU, with no install. The car was written as a 3,809-line Blender Python script by agents, round by round against fresh judges. Load and frame cost were measured per platform with telemetry and cut down until the menu appears almost at once.",
       stack: ["Rust", "Bevy", "Rapier", "WebAssembly", "WebGPU", "PostHog"],
       highlights: [
         "Menu shown in 0.15–0.19 s (was 19.9 s); first visit 2.6–5 s (was 11–18 s).",
         "Static parts 2,762 → 77; draw calls 3,339 → 2,998.",
         "Windows start dominated by shader compilation (187 of 211 s): shader programs cut from 223 to 166.",
-        "Online and room-menu test suites pass end to end in a headless browser."
+        "Built with two test games by 274 agents in ten days: builders, critics and judges that did not write what they scored."
       ]
     },
     {
-      slug: "patangbazi",
-      title: "Patangbazi",
+      slug: "tachyon",
+      title: "Tachyon — agent-first game development",
       status: "active",
-      period: "Dec 2026 - present",
-      summary: "Rooftop kite fighting on your phone, with the sky and wind taken from your live local weather. Live at play.mixar.app/patangbazi.",
-      details: "A mobile web game: tilt to steer, haptics on every cut, sound made with ElevenLabs, a team board, and friend rooms on Tachyon's rooms crate with chat and voice.",
-      stack: ["three.js", "Tachyon rooms", "WebRTC", "ElevenLabs"],
+      period: "Nov 2026 - present",
+      summary: "An agent-first game engine I conceived and lead: the harness that takes a game from an idea to a player on any machine, built by agents. Rust on Bevy; games compile to WebAssembly and draw with WebGPU.",
+      details: "I conceived Tachyon as a game engine built for agents rather than people, and lead it. It began as a deterministic, headless Rust engine: game logic as hot-swappable WebAssembly modules, snapshot and fork of the whole world, and a JSON session an agent drives. One agent built a game unaided from a single sentence in 305 seconds. In late November it moved onto Bevy: the work is no longer a renderer but the agent's loop from a change to a player — designs written as numbered, checkable lines, judges that did not write the game scoring it, page tests in a headless browser, and release tools.",
+      stack: ["Rust", "Bevy", "WebAssembly", "WebGPU", "Rapier", "wasmtime"],
       highlights: [
-        "Live weather drives the sky and the wind.",
-        "Tilt steering and haptics on phones.",
-        "Friend rooms with chat and opt-in voice."
+        "Hot-reload from edit to result in about 120 ms.",
+        "An agent built a game from one sentence in 305 s and 28 tool calls.",
+        "26 decision records and a running devlog kept alongside the code."
       ]
     },
     {
@@ -118,6 +122,20 @@ window.CONTENT = {
       ]
     },
     {
+      slug: "patangbazi",
+      title: "Patangbazi",
+      status: "active",
+      period: "Dec 2026 - present",
+      summary: "Rooftop kite fighting on your phone, with the sky and wind taken from your live local weather. Live at play.mixar.app/patangbazi.",
+      details: "A mobile web game: tilt to steer, haptics on every cut, sound made with ElevenLabs, a team board, and friend rooms.",
+      stack: ["three.js", "ElevenLabs", "Open-Meteo weather"],
+      highlights: [
+        "Live weather drives the sky and the wind.",
+        "Tilt steering and haptics on phones.",
+        "Friend rooms and a team board."
+      ]
+    },
+    {
       slug: "learn-to-move",
       title: "Learn to Move",
       status: "exploring",
@@ -131,29 +149,11 @@ window.CONTENT = {
       ]
     },
     {
-      slug: "mixie-agent",
-      title: "Mixie — the production Blender agent",
-      status: "active",
-      period: "May 2026 - present",
-      summary: "The agent inside Mixar: a LangGraph supervisor that classifies, plans, builds, and self-verifies 3D work in a live Blender session. Past 10,000 user interactions.",
-      details: "Rebuilt from scratch in May 2026 and hardened into production. A 5-node supervisor loop (classify → subclassify → orchestrate ⇄ execute → aggregate) runs over one checkpointed state and drives a real Blender instance over JSON-RPC/WebSocket. Specialist lanes (modeling, environment, texturing, terrain, generation) get narrow tool surfaces; environment and texturing fan isolated build jobs out to worker lanes. The v2 classifier separates what the user asked for from what the product can do: an LLM extracts typed facts into frames, and a deterministic resolver — unit-testable, reviewable — owns routing, gates, and honest 'can't do that yet' answers. Verification is in-lane: deterministic geometry checks, a geometric gate, then a VLM judge, with bounded tool-scoped fix loops, so lanes catch floating, misplaced, or mis-scaled geometry before the user sees it.",
-      stack: ["LangGraph", "Claude / GPT / Gemini (BYOK)", "Postgres checkpoints", "Redis", "WebSockets", "Langfuse", "Blender"],
-      highlights: [
-        "10,000+ user interactions in production.",
-        "Frame-based classifier v2: LLM fact extraction + deterministic routing, validated in shadow mode against prod traffic before the switch.",
-        "In-lane self-verification with tri-state verdicts and bounded fix loops — the agent critiques its own renders.",
-        "Interrupt/resume user gates (build-vs-generate, engine choice) asked once per session and remembered.",
-        "Token-metered billing: per-message deposit + incremental settlement from actual token usage; BYOK users never charged.",
-        "Distributed WebSocket transport — any backend instance serves any session; Redis-backed cancellation with explicit reasons.",
-        "Cross-session user memory: new chats know what past chats did."
-      ]
-    },
-    {
       slug: "automated-ship-loop",
       title: "Automated ship loop",
       status: "shipped",
       period: "Aug - Nov 2026",
-      summary: "Semantic E2E harness for the real Mixar desktop app and agentic backend — native UI, multi-window workflows, GPU jobs, and state + visual verification. Designed to unlock up to 10× faster shipping.",
+      summary: "Semantic E2E harness for the real Mixar desktop app and agentic backend — native UI, multi-window workflows, GPU jobs, and state + visual verification.",
       details: "I'm turning one of the hardest product surfaces to test — a custom Blender desktop application connected to a large agentic backend — into a replayable development harness. It drives the built app with real clicks, typing, drags, and file drops; follows work through agent and GPU execution; asserts machine-readable state; and leaves targeted screenshots for visual verification. The app now exports its own semantic hit-targets: widget-introspection RNA surfaces every native widget, and custom-drawn surfaces (chat, moodboard, Director) publish named targets, so tests bind to meaning instead of pixels. Every scenario starts clean, and every regression can become a permanent test.",
       stack: ["Python", "Blender", "C++", "WebSockets", "GUI automation", "Visual QA"],
       highlights: [
@@ -247,11 +247,10 @@ window.CONTENT = {
       title: "Seam prediction (SeamNet)",
       status: "shipped",
       period: "Mar 2026",
-      summary: "GNN-based edge classifier for automated UV unwrapping. 96.4% train F1 on 72 meshes; scaled to 38k objects with 0.600 val / 0.618 test F1 across 776 unseen meshes.",
+      summary: "GNN edge classifier for automated UV unwrapping, trained on 38k objects: 0.618 test F1 across 776 unseen meshes.",
       details: "ML model for automated UV unwrapping. SeamNet uses PyTorch Geometric's TransformerConv with learned edge projections for mesh-based seam classification. Earlier iteration (SeamGPT) framed cutting as autoregressive sequence generation; SeamNet's GNN approach now leads.",
       stack: ["PyTorch Geometric", "TransformerConv", "GNN", "Mixed precision"],
       highlights: [
-        "96.4% train F1 on the initial 72-mesh dataset.",
         "Scaled to 38k objects over 100k steps; 0.600 val F1 / 0.618 test F1 on 776 unseen meshes.",
         "Eliminated NaN instabilities via edge-projection normalization and BCEWithLogitsLoss on raw logits.",
         "Regularization sweep across dropout, weight decay, and connectivity loss."
@@ -331,12 +330,13 @@ window.CONTENT = {
   work: [
     {
       company: "Mixar",
-      role: "Chief AI Officer",
+      role: "Head of AI",
       period: "Aug 2025 - present",
       location: "Gurugram",
       notes: [
-        "Lead a specialized team developing an AI-first 3D editor.",
-        "Designed and shipped the production Blender agent — LangGraph supervisor, specialist lanes, in-lane self-verification — now past 10,000 user interactions.",
+        "Founding team: joined before funding; Mixar grew from scratch to $140K ARR and 16,000+ users.",
+        "Lead a team of 5 building an AI-first 3D editor.",
+        "Designed and shipped the production Blender agent — LangGraph supervisor, specialist lanes, in-lane self-verification — now past 61,000 turns in 14,000+ user sessions.",
         "Built Agent Insights: LLM-judged analytics over every agent session, from raw traces to retention dashboards.",
         "Native C++ work on the Blender fork: filmmaking workspace, Director camera direction, Gaussian-splat rendering, parallel scene tabs with per-tab undo, crash-safe sessions.",
         "Lead Tachyon, the agent-first game harness behind Tachyon Sprint and Patangbazi on play.mixar.app.",
