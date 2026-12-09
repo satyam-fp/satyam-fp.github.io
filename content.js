@@ -5,7 +5,7 @@ window.CONTENT = {
   role: "Head of AI · Mixar",
   location: "Bengaluru, India",
 
-  bio: "Head of AI at Mixar, an AI-native 3D editor built on Blender. I architected its agents, which 5,000+ users have run for 61,000+ turns, and built the evals that measure them: blind-judged routing on production traffic took wrong destinations from 22.4% to 4.2%. I conceived Tachyon, a game engine built for agents, where 274 agents built a browser racing game and two test games in ten days, with judges that never saw the code they scored.",
+  bio: "Founding team at Mixar, an AI-native 3D editor built on Blender: I joined before it had funding and helped build it from scratch to $140K ARR. As Head of AI I architected its agents, which 5,000+ users have run for 61,000+ turns, and built the evals that measure them: blind-judged routing on production traffic took wrong destinations from 22.4% to 4.2%. I conceived Tachyon, a game engine built for agents, where 274 agents built a browser racing game and two test games in ten days, with judges that never saw the code they scored.",
 
   // Quick numbers strip on the homepage. Keep honest and verifiable.
   stats: [
@@ -334,6 +334,7 @@ window.CONTENT = {
       period: "Aug 2025 - present",
       location: "Gurugram",
       notes: [
+        "Founding team: joined before funding; Mixar grew from scratch to $140K ARR and 16,000+ users.",
         "Lead a team of 5 building an AI-first 3D editor.",
         "Designed and shipped the production Blender agent — LangGraph supervisor, specialist lanes, in-lane self-verification — now past 61,000 turns in 14,000+ user sessions.",
         "Built Agent Insights: LLM-judged analytics over every agent session, from raw traces to retention dashboards.",
