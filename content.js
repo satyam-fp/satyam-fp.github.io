@@ -10,6 +10,7 @@ window.CONTENT = {
   // Quick numbers strip on the homepage. Keep honest and verifiable.
   stats: [
     { k: "agent", v: "61,490 turns · 14,213 sessions · 5,380+ users · median $0.22 and 88 s per turn" },
+    { k: "qa", v: "mixar-qa-harness: every Mixar app PR tested through it before merge (700+ since Aug 2026); no pixel prediction" },
     { k: "evals", v: "routing to a wrong destination 22.4% → 4.2% on blind-judged production turns; 97.5% of 687 live turns first time" },
     { k: "agents", v: "274 agents built Tachyon Sprint and two test games in 10 days · 4 cars in 8.5 h from 4 parallel agents" },
     { k: "rl", v: "a 354-muscle body that learned to walk from nothing with RL, no motion capture (Learn to Move)" },
@@ -62,6 +63,22 @@ window.CONTENT = {
         "Token-metered billing: per-message deposit + incremental settlement from actual token usage; BYOK users never charged.",
         "Distributed WebSocket transport — any backend instance serves any session; Redis-backed cancellation with explicit reasons.",
         "Cross-session user memory: new chats know what past chats did."
+      ]
+    },
+    {
+      slug: "automated-ship-loop",
+      title: "mixar-qa-harness: the backbone of automated development",
+      status: "active",
+      period: "Aug 2026 - present",
+      summary: "Built from scratch: a harness that drives the real Mixar desktop app through its own widget tree, not pixels. Every Mixar app PR goes through it before merge (700+ since August), and coding agents use it over MCP to build, test and ship features end to end.",
+      details: "Computer-use agents look at screenshots and predict where to click: slow, costly per step, and unreliable on custom-drawn 3D interfaces. My view is that an app should be exposed to agents semantically instead, through MCP or a harness like this one. The app exports its own widget tree (every button, field and custom-drawn surface, with its operator, property and rectangle), real input events are sent to those targets through Blender's own event path, and every step is checked against scene and window state, with targeted screenshots for visual review. Agents and people drive it the same way, over MCP or a command line. It has become the base of Mixar's automated development: the whole team uses it, every app PR passes through it before merge, and it has saved thousands of hours of manual QA.",
+      stack: ["Python", "C++ (Blender fork)", "MCP", "Event simulation", "Visual QA"],
+      highlights: [
+        "Every Mixar app PR goes through it before merge: 700+ since August 2026.",
+        "No pixel prediction: tests and agents act on the app's own widget tree, so each action is a direct call, not a guess.",
+        "77 replayable scenarios and a 392-case release catalog (156 complete): native and temporary windows, simulated OS file drops, agent turns, GPU jobs, multi-tab undo.",
+        "Isolated app per run; a recorder turns real sessions into scenario drafts.",
+        "Built from scratch: 137 of its 182 commits."
       ]
     },
     {
@@ -151,23 +168,6 @@ window.CONTENT = {
         "Now walks on its own at about 2 steps a second; earlier walkers steered (60 degrees in 2.9 s, 0 of 12 falls), crossed 2 cm bumps and took 100 N shoves.",
         "Open problems written down, not hidden: push-off, knees that stay bent, a limp.",
         "Posted daily on X: 27K views across 7 posts."
-      ]
-    },
-    {
-      slug: "automated-ship-loop",
-      title: "Automated ship loop",
-      status: "shipped",
-      period: "Aug - Nov 2026",
-      summary: "Semantic E2E harness for the real Mixar desktop app and agentic backend — native UI, multi-window workflows, GPU jobs, and state + visual verification.",
-      details: "I'm turning one of the hardest product surfaces to test — a custom Blender desktop application connected to a large agentic backend — into a replayable development harness. It drives the built app with real clicks, typing, drags, and file drops; follows work through agent and GPU execution; asserts machine-readable state; and leaves targeted screenshots for visual verification. The app now exports its own semantic hit-targets: widget-introspection RNA surfaces every native widget, and custom-drawn surfaces (chat, moodboard, Director) publish named targets, so tests bind to meaning instead of pixels. Every scenario starts clean, and every regression can become a permanent test.",
-      stack: ["Python", "Blender", "C++", "WebSockets", "GUI automation", "Visual QA"],
-      highlights: [
-        "Semantic targets map to operators, properties, and custom-drawn surfaces instead of hard-coded screen coordinates.",
-        "Widget-introspection RNA exported by the app itself — including chat, moodboard, and Director custom surfaces.",
-        "Covers native and temporary windows, 3D viewport state, agent turns, simulated OS file drops, and long-running GPU jobs.",
-        "Requires both state assertions and visual evidence before a workflow is considered shipped.",
-        "Runs replayable, isolated scenarios; failures stop early instead of contaminating later checks.",
-        "Proven on real image-to-3D and retopology jobs, not synthetic UI mocks."
       ]
     },
     {
@@ -346,7 +346,7 @@ window.CONTENT = {
         "Native C++ work on the Blender fork: filmmaking workspace, Director camera direction, Gaussian-splat rendering, parallel scene tabs with per-tab undo, crash-safe sessions.",
         "Lead Tachyon, the agent-first game harness behind Tachyon Sprint and Patangbazi on play.mixar.app.",
         "Built agent pipelines that write 3D cars, vehicles and game LODs as Blender Python, judged each round and rendered on GPU spot fleets.",
-        "Building a semantic desktop QA harness that connects real UI actions, agent execution, GPU jobs, state assertions, and visual verification into one automated ship loop.",
+        "Built mixar-qa-harness from scratch: every Mixar app PR goes through it before merge, and coding agents use it to build, test and ship features end to end.",
         "Lead R&D on foundational models for spatial understanding: scene reconstruction, surface cutting, procedural texture generation."
       ]
     },
