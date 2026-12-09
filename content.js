@@ -5,11 +5,11 @@ window.CONTENT = {
   role: "Chief AI Officer · Mixar",
   location: "San Francisco, USA",
 
-  bio: "Chief AI Officer at Mixar, building an AI-native 3D editor on Blender and the agents that work inside it. I designed the production Blender agent (10,000+ user interactions) and, since August, shipped its World Compiler, parallel scene tabs, Godot and Unreal bridges and crash-safe sessions. Since November I lead Tachyon, which I conceived as an agent-first game-development harness in Rust on Bevy: agents built Tachyon Sprint, a browser racing game, and Patangbazi, a kite-fighting game, both live on play.mixar.app. I also run agent pipelines that write 3D cars as Blender Python, judged round by round and rendered on GPU fleets. B.Tech in Electrical Engineering (minor in CS) from IIT Gandhinagar; previously built backend systems at Leo1.",
+  bio: "Chief AI Officer at Mixar, building an AI-native 3D editor on Blender and the agents that work inside it. I architected the production Blender agent (61,000+ turns in 14,000+ user sessions) and, since August, shipped its World Compiler, parallel scene tabs, Godot and Unreal bridges and crash-safe sessions. Since November I lead Tachyon, which I conceived as an agent-first game-development harness in Rust on Bevy: agents built Tachyon Sprint, a browser racing game, and Patangbazi, a kite-fighting game, both live on play.mixar.app. I also run agent pipelines that write 3D cars as Blender Python, judged round by round and rendered on GPU fleets. B.Tech in Electrical Engineering (minor in CS) from IIT Gandhinagar; previously built backend systems at Leo1.",
 
   // Quick numbers strip on the homepage. Keep honest and verifiable.
   stats: [
-    { k: "agent", v: "10,000+ user interactions with the production Blender agent" },
+    { k: "agent", v: "61,490 turns in 14,213 user sessions (Jul–Dec 2026, staff excluded) · 40B+ tokens" },
     { k: "aug-dec 26", v: "140 merged PRs across the Mixar backend, C++ app fork, QA harness and dashboard" },
     { k: "games", v: "Tachyon Sprint + Patangbazi live on play.mixar.app · 9 code-built cars at play.mixar.app/cars" }
   ],
@@ -132,11 +132,11 @@ window.CONTENT = {
       title: "Mixie — the production Blender agent",
       status: "active",
       period: "May 2026 - present",
-      summary: "The agent inside Mixar: a LangGraph supervisor that classifies, plans, builds, and self-verifies 3D work in a live Blender session. Past 10,000 user interactions.",
+      summary: "The agent inside Mixar: a LangGraph supervisor that classifies, plans, builds, and self-verifies 3D work in a live Blender session. 61,000+ turns in 14,000+ user sessions.",
       details: "Rebuilt from scratch in May 2026 and hardened into production. A 5-node supervisor loop (classify → subclassify → orchestrate ⇄ execute → aggregate) runs over one checkpointed state and drives a real Blender instance over JSON-RPC/WebSocket. Specialist lanes (modeling, environment, texturing, terrain, generation) get narrow tool surfaces; environment and texturing fan isolated build jobs out to worker lanes. The v2 classifier separates what the user asked for from what the product can do: an LLM extracts typed facts into frames, and a deterministic resolver — unit-testable, reviewable — owns routing, gates, and honest 'can't do that yet' answers. Verification is in-lane: deterministic geometry checks, a geometric gate, then a VLM judge, with bounded tool-scoped fix loops, so lanes catch floating, misplaced, or mis-scaled geometry before the user sees it.",
       stack: ["LangGraph", "Claude / GPT / Gemini (BYOK)", "Postgres checkpoints", "Redis", "WebSockets", "Langfuse", "Blender"],
       highlights: [
-        "10,000+ user interactions in production.",
+        "61,490 turns in 14,213 user sessions (Jul–Dec 2026, staff excluded), 40B+ tokens; 21,000+ more sessions from outside assistants over MCP.",
         "Frame-based classifier v2: LLM fact extraction + deterministic routing, validated in shadow mode against prod traffic before the switch.",
         "In-lane self-verification with tri-state verdicts and bounded fix loops — the agent critiques its own renders.",
         "Interrupt/resume user gates (build-vs-generate, engine choice) asked once per session and remembered.",
@@ -333,7 +333,7 @@ window.CONTENT = {
       location: "Gurugram",
       notes: [
         "Lead a specialized team developing an AI-first 3D editor.",
-        "Designed and shipped the production Blender agent — LangGraph supervisor, specialist lanes, in-lane self-verification — now past 10,000 user interactions.",
+        "Designed and shipped the production Blender agent — LangGraph supervisor, specialist lanes, in-lane self-verification — now past 61,000 turns in 14,000+ user sessions.",
         "Built Agent Insights: LLM-judged analytics over every agent session, from raw traces to retention dashboards.",
         "Native C++ work on the Blender fork: filmmaking workspace, Director camera direction, Gaussian-splat rendering, parallel scene tabs with per-tab undo, crash-safe sessions.",
         "Lead Tachyon, the agent-first game harness behind Tachyon Sprint and Patangbazi on play.mixar.app.",
