@@ -10,7 +10,7 @@ window.CONTENT = {
   // Quick numbers strip on the homepage. Keep honest and verifiable.
   stats: [
     { k: "agent", v: "61,490 turns · 14,213 sessions · 5,380+ users · median $0.22 and 88 s per turn" },
-    { k: "qa", v: "mixar-qa-harness: every Mixar app commit tested through it before merge (3,700+ since Aug 2026); no pixel prediction" },
+    { k: "qa", v: "mixar-qa-harness: every Mixar app and backend commit tested through it before merge (6,300+ since Aug 2026); no pixel prediction" },
     { k: "evals", v: "routing to a wrong destination 22.4% → 4.2% on blind-judged production turns; 97.5% of 687 live turns first time" },
     { k: "agents", v: "274 agents built Tachyon Sprint and two test games in 10 days · 4 cars in 8.5 h from 4 parallel agents" },
     { k: "rl", v: "a 354-muscle body that learned to walk from nothing with RL, no motion capture (Learn to Move)" },
@@ -70,11 +70,11 @@ window.CONTENT = {
       title: "mixar-qa-harness: the backbone of automated development",
       status: "active",
       period: "Aug 2026 - present",
-      summary: "Built from scratch: a harness that drives the real Mixar desktop app through its own widget tree, not pixels. Every Mixar app commit goes through it before merge (3,700+ since August), and coding agents use it over MCP to build, test and ship features end to end.",
+      summary: "Built from scratch: a harness that drives the real Mixar desktop app through its own widget tree, not pixels. Every Mixar app and backend commit goes through it before merge (6,300+ since August), and coding agents use it over MCP to build, test and ship features end to end.",
       details: "Computer-use agents look at screenshots and predict where to click: slow, costly per step, and unreliable on custom-drawn 3D interfaces. My view is that an app should be exposed to agents semantically instead, through MCP or a harness like this one. The app exports its own widget tree (every button, field and custom-drawn surface, with its operator, property and rectangle), real input events are sent to those targets through Blender's own event path, and every step is checked against scene and window state, with targeted screenshots for visual review. Agents and people drive it the same way, over MCP or a command line. It has become the base of Mixar's automated development. Every engineer's coding agent has it as a skill and runs the scenarios locally before a PR; automated PRs run them on a cloud instance. Nobody tests by hand any more: manual testing had become the team's bottleneck, and many tasks now go from request to merged PR with no human in the loop.",
       stack: ["Python", "C++ (Blender fork)", "MCP", "Event simulation", "Visual QA"],
       highlights: [
-        "Every Mixar app commit goes through it before merge: 3,700+ since August 2026. Each engineer's coding agent runs it as a skill locally; automated PRs run it on a cloud instance.",
+        "Every Mixar app and backend commit goes through it before merge: 6,300+ since August 2026. Each engineer's coding agent runs it as a skill locally; automated PRs run it on a cloud instance.",
         "Removed manual testing, which had become the team's bottleneck.",
         "No pixel prediction: tests and agents act on the app's own widget tree, so each action is a direct call, not a guess.",
         "77 replayable scenarios and a 392-case release catalog (156 complete): native and temporary windows, simulated OS file drops, agent turns, GPU jobs, multi-tab undo.",
